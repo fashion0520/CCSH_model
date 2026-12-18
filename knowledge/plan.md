@@ -1,0 +1,45 @@
+# 家齊高中「丟蟑螂大戰」計畫
+
+## 願景
+
+把目前的臺南家齊高中 3D 校園漫遊專案，發展成可在瀏覽器遊玩的搞笑校園小遊戲「丟蟑螂大戰」。玩家在校園場景中抓起蟑螂，朝其他角色互相投擲。蟑螂也會突然張開翅膀飛起來，改變方向與高度；起飛前可有短暫的翅膀抖動提示，讓飛行驚喜但仍可預判。遊戲呈現誇張、卡通化的追逐與閃避。
+
+## 目前狀態
+
+- 現有 GitHub 專案是 Three.js 校園 3D 漫遊，不是遊戲；入口為 `index.html`，主要程式位於 `src/`。
+- 專案已有 `npm run build:pages`，產生 Pages 靜態網站用的 `dist/`，並設有 `npm test`。
+- `.github/workflows/pages.yml` 已在推送至 `main` 時建置、執行測試並部署 GitHub Pages，也支援手動觸發。
+- README 顯示既有漫遊網站為 `https://timcsy.github.io/CCSH_model/`。需確認 GitHub Pages 專案設定與實際部署狀態；此計畫尚未實作遊戲功能。
+
+## 路線圖
+
+### 已完成
+
+- [x] 確認遊戲概念：家齊高中場景中，角色抓起蟑螂互相投擲的搞笑「丟蟑螂大戰」。
+- [x] 確認蟑螂需要會飛，飛行前可用翅膀抖動提示。
+- [x] 確認發布目標為 GitHub Actions 建置與 GitHub Pages 發布。
+- [x] 盤點既有 Three.js 專案、建置指令、測試指令與 Pages workflow。
+
+### 待完成
+
+- [x] 定義第一版範圍：單人限時挑戰、命中移動角色得分、點擊/觸控操作；採獨立頁面，細節見 `knowledge/decision.md`。
+- [ ] 設計遊戲流程與介面：開始、遊玩、暫停、結束及重新開始。
+- [ ] 實作抓取蟑螂並朝其他角色投擲的機制、命中判定、計分與回饋效果。
+- [ ] 實作蟑螂地面移動、躲避、起飛提示、飛行路徑與落地行為。
+- [ ] 決定並製作或挑選適合的卡通蟑螂、翅膀、投擲物與音效素材。
+- [ ] 將遊戲整合至現有 Three.js 校園場景，並確保手機與桌面瀏覽器可操作。
+- [ ] 新增遊戲功能的自動化檢查，並確認建置輸出包含所需資產。
+- [ ] 更新 README，提供玩法說明、操作方式與線上遊戲連結。
+- [ ] 使用 GitHub Actions 建置並檢查遊戲；部署至 GitHub Pages 專案網址。
+- [ ] 確認 GitHub Repository 的 Pages Source 設為 GitHub Actions，實際部署後檢查手機與桌面版。
+
+第一階段狀態：已確認 repo 有 Pages workflow；遊戲實作尚未開始。第一版規則採可調整的原型預設。
+
+## 發布方式
+
+沿用 `.github/workflows/pages.yml`：推送至 `main` 後執行 `npm ci`、`npm run build:pages`、`npm test`，再將 `dist/` 發布到 GitHub Pages。若遊戲改變建置或資產需求，先更新 workflow 和 `scripts/package-pages.cjs`，確保部署包包含遊戲所需檔案。手動部署可由 GitHub Actions 的 workflow_dispatch 觸發。
+
+## 完成條件
+
+玩家能在已發布的 Pages 網站進入遊戲、抓起蟑螂朝其他角色投擲，並看到命中回饋、計分與回合結果；蟑螂會在場景中飛行，遊戲可在手機和桌面瀏覽器使用，GitHub Actions 建置及檢查成功。
+
