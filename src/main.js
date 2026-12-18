@@ -4,6 +4,7 @@ import {siwei,siweiCut,siweiHeight} from './siwei.js'
 import {westService} from './west-service.js'
 import {guardRoom,guardApron} from './guard-room.js'
 import * as T from 'three'
+import {cockroachGame} from './cockroach-game.js'
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(55,1,.06,600),r=new T.WebGLRenderer({antialias:true})
 document.body.append(r.domElement)
 function resize(){cam.fov=innerWidth<innerHeight?69:55;r.setPixelRatio(Math.min(1.6,devicePixelRatio));r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
@@ -1572,6 +1573,7 @@ const input=controls(r.domElement,()=>({active:topView,tilted}),(dx,dy)=>{
  return cam.zoom
 })
 const nav=input.view
+const game=cockroachGame(scene,cam,r.domElement,()=>({x,z,yaw}),()=>{if(topView)toggle()})
 function free(u,v){
  const west=westMove(deck,x-westShift,z,u-westShift,v)
  if(west!==null)return !!west
@@ -1693,6 +1695,7 @@ function frame(now){
  }
  map.translate(x,z);map.rotate(-yaw);map.beginPath();map.moveTo(0,-8);map.lineTo(-5,5);map.lineTo(5,5);map.closePath();map.fillStyle='#ffda55';map.fill()
  r.render(scene,topView?overhead:cam)
+ game.update(now)
  if(r.shadowMap.autoUpdate)r.shadowMap.autoUpdate=false
  requestAnimationFrame(frame)
 }
