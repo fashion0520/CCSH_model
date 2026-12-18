@@ -39,6 +39,8 @@
 
 第四階段狀態：將遊戲改為主場景的 Three.js 模式，畫面沿用校園漫遊相機，遊戲角色及蟑螂錨定於玩家眼前的場景位置；已加入 45 秒回合、抓取/投擲、命中計分、蟑螂起飛及 README 操作說明。`npm run build` / `npm run build:pages` 成功；本機瀏覽器已確認家齊 3D 場景、HUD、開始回合與點擊互動。第一次 `npm test` 發現入口遮擋手機鳥瞰控制，修正後整套測試通過（含手機多點觸控、移動、平移縮放與控制列）。GitHub Actions workflow run 尚未取得資料，Pages 正式發布仍未驗證。
 
+部署檢查更新：GitHub Actions API 查到 workflow runs 數量為 0；`.github/workflows/pages.yml` 已存在，本機 Pages build 通過。公開舊網址回應 404。可能需在 repo Settings 啟用 Actions 並將 Pages source 設為 GitHub Actions；建議及權限限制見 `knowledge/decision.md`。
+
 ## 發布方式
 
 沿用 `.github/workflows/pages.yml`：推送至 `main` 後執行 `npm ci`、`npm run build:pages`、`npm test`，再將 `dist/` 發布到 GitHub Pages。若遊戲改變建置或資產需求，先更新 workflow 和 `scripts/package-pages.cjs`，確保部署包包含遊戲所需檔案。手動部署可由 GitHub Actions 的 workflow_dispatch 觸發。
